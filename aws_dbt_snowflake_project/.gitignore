@@ -1,0 +1,16 @@
+# Snowflake/dbt credentials
+profiles.yml
+
+# dbt local user settings
+.user.yml
+
+# dbt generated files
+target/
+logs/
+dbt_packages/
+
+# macOS
+.DS_Store
+
+# Environment files
+.env
