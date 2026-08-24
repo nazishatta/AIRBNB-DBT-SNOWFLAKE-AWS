@@ -14,3 +14,4 @@ select
     {{ tag('price_per_night')}} as price_per_night_tag,
     created_at
 from {{ref('bronze_listings')}}
+qualify row_number() over (partition by listing_id order by created_at desc) = 1

@@ -1,6 +1,6 @@
 {{ config(materialized='ephemeral') }}
 
-with listings as 
+with listings as
     (
         select
             listing_id,
@@ -9,9 +9,13 @@ with listings as
             city,
             country,
             price_per_night_tag,
-            created_at as listings_created_at
-            
+            listings_created_at
+
             from {{ref('obt')}}
+            qualify row_number() over (
+                partition by listing_id
+                order by listings_created_at desc
+            ) = 1
 
 )
 select * from listings
